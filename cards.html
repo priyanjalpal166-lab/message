@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Flip Card</title>
+
+<style>
+
+/* =========================================================
+   OWNER SETTINGS
+   ========================================================= */
+
+:root {
+
+    --card-width: 340px;
+    --card-height: 500px;
+
+    --page-background: #eaf7ff;
+
+    --front-color-1: #f7eddd;
+    --front-color-2: #eedec0;
+
+    --back-color-1: #f7eddd;
+    --back-color-2: #eedec0;
+
+    --main-text-color: #4a3b26;
+    --small-text-color: #8a745a;
+
+    --card-radius: 22px;
+
+    --shadow:
+        10px 20px 45px rgba(50, 80, 100, 0.20),
+        0 10px 35px rgba(50, 80, 100, 0.20);
+}
+
+
+/* =========================================================
+   BASIC PAGE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--page-background);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow: hidden;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   TOP PAGE INSTRUCTION
+   ========================================================= */
+
+.top-instruction {
+
+    position: fixed;
+
+    top: 28px;
+
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    color: #36516a;
+}
+
+
+/* Main text */
+
+.swipe-title {
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.01em;
+}
+
+
+/* Swipe icon */
+
+.swipe-icon {
+
+    display: inline-block;
+
+    margin-left: 5px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 20px;
+
+    opacity: 0.8;
+
+    animation:
+        swipeHint 1.8s ease-in-out infinite;
+}
+
+
+/* Subtitle */
+
+.swipe-subtitle {
+
+    margin-top: 6px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 15px;
+
+    color: #42647f;
+
+    letter-spacing: 0.01em;
+}
+
+
+/* Small animation */
+
+@keyframes swipeHint {
+
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+}
+
+
+/* =========================================================
+   CARD CONTAINER
+   ========================================================= */
+
+.card-container {
+
+    width: var(--card-width);
+    height: var(--card-height);
+
+    perspective: 1200px;
+
+    touch-action: pan-y;
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.card {
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 0.75s cubic-bezier(.2,.8,.2,1);
+
+    cursor: grab;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+
+/* =========================================================
+   CARD SIDES
+   ========================================================= */
+
+.card-face {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    border-radius: var(--card-radius);
+
+    box-shadow: var(--shadow);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   FRONT
+   ========================================================= */
+
+.card-front {
+
+    background:
+        linear-gradient(
+            150deg,
+            var(--front-color-1),
+            var(--front-color-2)
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    padding: 30px 30px 35px;
+
+    text-align: center;
+}
+
+
+/* Top text on card */
+
+.front-top-text {
+
+    width: 100%;
+
+    min-height: 24px;
+
+    margin-top: 2px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--small-text-color);
+
+    opacity: 0.85;
+}
+
+
+/* Front center */
+
+.front-center {
+
+    flex: 1;
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+}
+
+
+/* Emoji */
+
+.emoji-badge {
+
+    width: 68px;
+    height: 68px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 30px;
+
+    background:
+        rgba(255,255,255,0.45);
+
+    box-shadow:
+        0 8px 20px rgba(100,80,50,0.10);
+}
+
+
+/* Front title */
+
+.front-title {
+
+    font-family: Georgia, serif;
+
+    font-size: 29px;
+
+    line-height: 1.25;
+
+    font-weight: 500;
+
+    color: var(--main-text-color);
+}
+
+
+/* Divider */
+
+.divider {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 80%;
+}
+
+.divider .line {
+
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        rgba(90,70,40,0.25);
+}
+
+
+/* =========================================================
+   BACK
+   ========================================================= */
+
+.card-back {
+
+    background:
+        linear-gradient(
+            150deg,
+            var(--back-color-1),
+            var(--back-color-2)
+        );
+
+    transform: rotateY(180deg);
+
+    padding: 28px;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* Back header */
+
+.back-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.back-header h2 {
+
+    margin: 0;
+
+    font-family: Georgia, serif;
+
+    font-size: 21px;
+
+    font-weight: 500;
+
+    color: var(--main-text-color);
+}
+
+
+/* Small emoji */
+
+.emoji-badge.small {
+
+    width: 42px;
+    height: 42px;
+
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   MESSAGE BOX
+   ========================================================= */
+
+.message-box {
+
+    flex: 1;
+
+    width: 100%;
+
+    min-height: 0;
+
+    padding: 25px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255,255,255,0.38);
+
+    box-shadow:
+        inset 0 1px 3px rgba(100,80,50,0.08);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   MESSAGE
+   ========================================================= */
+
+.message {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    white-space: pre-wrap;
+
+    word-wrap: break-word;
+
+    overflow-wrap: anywhere;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.65;
+
+    color: var(--main-text-color);
+
+    padding-right: 8px;
+
+    touch-action: pan-y;
+
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(120,100,70,0.35)
+        rgba(120,100,70,0.08);
+}
+
+
+/* =========================================================
+   COPYABLE TELEGRAM USERNAME
+   ========================================================= */
+
+.copyable {
+
+    user-select: text;
+
+    -webkit-user-select: text;
+
+    cursor: pointer;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.message::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+.message::-webkit-scrollbar-track {
+
+    background:
+        rgba(120,100,70,0.08);
+
+    border-radius: 10px;
+
+}
+
+.message::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(120,100,70,0.35);
+
+    border-radius: 10px;
+
+}
+
+.message::-webkit-scrollbar-thumb:hover {
+
+    background:
+        rgba(120,100,70,0.55);
+
+}
+
+
+/* =========================================================
+   BOTTOM HINT
+   ========================================================= */
+
+.hint {
+
+    position: fixed;
+
+    bottom: 18px;
+
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    color:
+        rgba(70,90,100,0.45);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+    :root {
+
+        --card-width: 82vw;
+
+        --card-height: 120vw;
+    }
+
+    .top-instruction {
+
+        top: 22px;
+    }
+
+    .swipe-title {
+
+        font-size: 23px;
+    }
+
+    .swipe-subtitle {
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL SCREENS
+   ========================================================= */
+
+@media (max-height: 650px) {
+
+    .top-instruction {
+
+        top: 12px;
+    }
+
+    .card-container {
+
+        transform: scale(0.88);
+    }
+
+    .hint {
+
+        bottom: 8px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =======================================================
+     TOP PAGE MESSAGE
+     This is OUTSIDE the card.
+     ======================================================= -->
+
+<div class="top-instruction">
+
+    <div class="swipe-title">
+
+        Swipe the card
+        <span class="swipe-icon">↪</span>
+
+    </div>
+
+    <div class="swipe-subtitle">
+
+        Flip to reveal your message
+
+    </div>
+
+</div>
+
+
+
+<!-- =======================================================
+     CARD
+     ======================================================= -->
+
+<div class="card-container">
+
+    <div class="card" id="card">
+
+
+        <!-- =================================================
+             FRONT
+             ================================================= -->
+
+        <div class="card-face card-front">
+
+
+            <div class="front-top-text">
+
+                FOLLOW THE INSTRUCTIONS 
+
+            </div>
+
+
+            <div class="front-center">
+
+
+                <div class="emoji-badge">
+
+                    ❤️
+
+                </div>
+
+
+                <div class="front-title">
+
+                    A little message<br>
+                    for you
+
+                </div>
+
+
+                <div class="divider">
+
+                    <span class="line"></span>
+
+                    <span>♡</span>
+
+                    <span class="line"></span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             BACK
+             ================================================= -->
+
+        <div class="card-face card-back">
+
+
+            <div class="back-header">
+
+                <h2>
+
+                    Your Message
+
+                </h2>
+
+
+                <div class="emoji-badge small">
+
+                    🖋️
+
+                </div>
+
+            </div>
+
+
+            <div class="message-box">
+
+                <!-- =========================================
+                     WRITE YOUR MESSAGE HERE
+                     ========================================= -->
+
+                <div class="message">
+
+Huee hueee aayushiii so you may be thinking what the hell is this dumb ass doing now 😂 so its just a lil game that i prepare for u waise bhi koi achee game nahi market me jisse khel sake 😒 so i invent mine to play with you the game is simple there are some set of question that u have to answer while guessing what could be the next and the quetsion will all about us totally about us so u just have to connect the dots and answer it and to answer every question i have prepare a Telegram bot USERNAME :-<span class="copyable" id="botUsername">@Vadapao20rupeeswalaBot</span> and NAME:-laukiiiii
+so what u have to do is:-
+1)copy the bot username by clicking and paste it on search bar and type "hello"
+2)then u will get a prompt to get to the next weblink where the next question will be hidden
+3)you just have to write the answer in that bot after every link you open 
+4)One impostant thing is if u dont know the answer u can use "/hint" to see the hind and dont try be oversmar huh 😒 i am watching u pahle try karna then only u will get hint ye nahi bina soche direct hint 
+5) so this is just a small game it would hardly take 10 mins but i am shure u will have fun 
+
+IMPORTANT NOTE:- please jaisa jaisa bole waisa karna na please noo isko fun ki tarah lena ye nahi kuch tigdam laga ke direct final pe pahunch gayi 😫
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =======================================================
+     BOTTOM PAGE MESSAGE
+     ======================================================= -->
+
+<div class="hint">
+
+    Swipe up or down to read message
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   CARD FLIP + MESSAGE SCROLL
+   ========================================================= */
+
+const card =
+    document.getElementById("card");
+
+const message =
+    document.querySelector(".message");
+
+
+let startX = 0;
+
+let startY = 0;
+
+let dragging = false;
+
+let startedInsideMessage = false;
+
+
+/* =========================================================
+   TOUCH START
+   ========================================================= */
+
+card.addEventListener(
+    "touchstart",
+    function(event) {
+
+        const touch =
+            event.touches[0];
+
+        startX =
+            touch.clientX;
+
+        startY =
+            touch.clientY;
+
+
+        /*
+         * Remember whether the finger
+         * started inside the message.
+         */
+
+        startedInsideMessage =
+            message.contains(event.target);
+
+        dragging = true;
+
+    },
+    { passive: true }
+);
+
+
+/* =========================================================
+   TOUCH END
+   ========================================================= */
+
+card.addEventListener(
+    "touchend",
+    function(event) {
+
+        if (!dragging) return;
+
+        dragging = false;
+
+        const touch =
+            event.changedTouches[0];
+
+        const endX =
+            touch.clientX;
+
+        const endY =
+            touch.clientY;
+
+
+        const differenceX =
+            endX - startX;
+
+        const differenceY =
+            endY - startY;
+
+
+        /*
+         * Vertical movement inside the
+         * message is for scrolling.
+         */
+
+        if (
+            startedInsideMessage &&
+            Math.abs(differenceY) >
+            Math.abs(differenceX)
+        ) {
+
+            return;
+
+        }
+
+
+        /*
+         * Horizontal movement flips card.
+         */
+
+        if (
+            Math.abs(differenceX) > 50 &&
+            Math.abs(differenceX) >
+            Math.abs(differenceY)
+        ) {
+
+            card.classList.toggle("flipped");
+
+        }
+
+    },
+    { passive: true }
+);
+
+
+/* =========================================================
+   MOUSE DRAG
+   ========================================================= */
+
+let mouseStartX = 0;
+
+let mouseDragging = false;
+
+
+card.addEventListener(
+    "mousedown",
+    function(event) {
+
+        /*
+         * Don't flip when clicking
+         * inside the message.
+         */
+
+        if (
+            message.contains(event.target)
+        ) {
+
+            return;
+
+        }
+
+        mouseStartX =
+            event.clientX;
+
+        mouseDragging = true;
+
+    }
+);
+
+
+/* =========================================================
+   MOUSE RELEASE
+   ========================================================= */
+
+document.addEventListener(
+    "mouseup",
+    function(event) {
+
+        if (!mouseDragging) return;
+
+        mouseDragging = false;
+
+        const differenceX =
+            event.clientX - mouseStartX;
+
+
+        if (
+            Math.abs(differenceX) > 50
+        ) {
+
+            card.classList.toggle("flipped");
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   COPY TELEGRAM USERNAME
+   ========================================================= */
+
+const botUsername =
+    document.getElementById("botUsername");
+
+
+botUsername.addEventListener(
+    "click",
+    function(event) {
+
+        event.stopPropagation();
+
+        navigator.clipboard.writeText(
+            "@Vadapao20rupeeswalaBot"
+        ).then(function() {
+
+            const originalText =
+                botUsername.textContent;
+
+            botUsername.textContent =
+                "Copied!";
+
+            setTimeout(function() {
+
+                botUsername.textContent =
+                    originalText;
+
+            }, 1000);
+
+        });
+
+    }
+);
+
+</script>
+
+</body>
+</html>
